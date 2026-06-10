@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sri Chetan — Java Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #11111a;
+    --bg3: #181826;
+    --card: #1a1a2e;
+    --border: #2a2a45;
+    --cyan: #00d4ff;
+    --violet: #7c3aed;
+    --violet-light: #a855f7;
+    --green: #22c55e;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--cyan); letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--violet-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .hire-btn {
+    background: var(--violet); color: #fff;
+    padding: 0.55rem 1.4rem; border-radius: 6px;
+    text-decoration: none; font-weight: 600; font-size: 0.85rem;
+    letter-spacing: 0.05em; transition: background 0.2s, transform 0.15s;
+  }
+  .hire-btn:hover { background: var(--violet-light); transform: translateY(-1px); }
+
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 8rem 5% 4rem;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: var(--font-mono); font-size: 0.8rem;
+    color: var(--cyan); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 2px;
+    background: var(--cyan);
+  }
+  .hero-name {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700; line-height: 1.0;
+    letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+  .hero-name .line1 { color: var(--text); display: block; }
+  .hero-name .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--cyan), var(--violet-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-bio {
+    font-size: 1.05rem; color: var(--muted); max-width: 480px;
+    line-height: 1.8; margin-bottom: 2.5rem;
+  }
+  .hero-bio strong { color: var(--text); font-weight: 600; }
+  .hero-bio a { color: var(--violet-light); text-decoration: none; }
+  .hero-bio a:hover { text-decoration: underline; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--violet), var(--violet-light));
+    color: #fff; padding: 0.8rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.8rem 1.8rem; border-radius: 8px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem; color: #fff; flex-shrink: 0;
+  }
+  .card-title { font-weight: 700; font-size: 1.05rem; }
+  .card-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+  .online-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--green); margin-left: auto; flex-shrink: 0;
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .terminal {
+    background: #0d0d18; border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.2rem 1.4rem;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    line-height: 1.9; margin-bottom: 1.5rem;
+  }
+  .term-bar { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .term-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .td-red { background: #ff5f57; }
+  .td-yellow { background: #febc2e; }
+  .td-green { background: #28c840; }
+  .term-line { color: var(--muted); }
+  .term-line .prompt { color: var(--violet-light); }
+  .term-line .cmd { color: var(--cyan); }
+  .term-line .val { color: var(--green); }
+  .term-line .comment { color: var(--dim); }
+
+  .skill-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .skill-row { display: flex; align-items: center; gap: 0.75rem; }
+  .skill-name { font-size: 0.8rem; color: var(--muted); width: 130px; flex-shrink: 0; }
+  .skill-bar-bg { flex: 1; height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .skill-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan));
+    transform-origin: left;
+    animation: grow 1.4s cubic-bezier(.4,0,.2,1) forwards;
+    transform: scaleX(0);
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+  .skill-pct { font-family: var(--font-mono); font-size: 0.75rem; color: var(--dim); width: 32px; text-align: right; }
+
+  section { padding: 6rem 5%; }
+  .section-label {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--violet-light); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+    letter-spacing: -0.02em; margin-bottom: 0.75rem;
+  }
+  .section-desc { color: var(--muted); max-width: 560px; font-size: 1rem; line-height: 1.7; }
+  .section-header { margin-bottom: 3.5rem; }
+
+  #skills { background: var(--bg2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--violet); transform: translateY(-3px); }
+  .skill-card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(124,58,237,0.12); display: flex; align-items: center;
+    justify-content: center; font-size: 1.25rem; margin-bottom: 1rem;
+  }
+  .skill-card-title { font-weight: 600; margin-bottom: 0.4rem; }
+  .skill-card-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+  .tag {
+    font-family: var(--font-mono); font-size: 0.7rem;
+    background: rgba(0,212,255,0.07); color: var(--cyan);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 0.2rem 0.55rem; border-radius: 4px;
+  }
+
+  #experience { background: var(--bg); }
+  .exp-list { display: flex; flex-direction: column; gap: 2rem; max-width: 760px; }
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--violet); }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(180deg, var(--violet), var(--cyan));
+    border-radius: 3px 0 0 3px;
+  }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .exp-role { font-weight: 700; font-size: 1.05rem; }
+  .exp-company { color: var(--violet-light); font-weight: 500; margin-top: 0.15rem; }
+  .exp-period {
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--dim);
+    background: var(--bg3); padding: 0.25rem 0.6rem; border-radius: 4px;
+    white-space: nowrap;
+  }
+  .exp-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-top: 0.75rem; }
+  .exp-desc li { margin-left: 1.2rem; margin-top: 0.35rem; }
+
+  #work { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .proj-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .proj-icon { font-size: 1.6rem; }
+  .proj-links { display: flex; gap: 0.5rem; }
+  .proj-link {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem;
+    border: 1px solid var(--border); padding: 0.2rem 0.65rem; border-radius: 5px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .proj-link:hover { color: var(--cyan); border-color: var(--cyan); }
+  .proj-title { font-weight: 700; font-size: 1.05rem; }
+  .proj-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.65; flex: 1; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  #contact { background: var(--bg); text-align: center; padding: 7rem 5%; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-desc { color: var(--muted); margin: 1rem auto 2.5rem; font-size: 1rem; line-height: 1.8; max-width: 480px; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); padding: 0.7rem 1.3rem;
+    border-radius: 8px; text-decoration: none; color: var(--muted);
+    font-size: 0.88rem; font-weight: 500; transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%; display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { color: var(--dim); font-size: 0.82rem; font-family: var(--font-mono); }
+
+  .ambient {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none; z-index: -1; overflow: hidden;
+  }
+  .ambient-blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.06; }
+  .blob1 { width: 600px; height: 600px; background: var(--violet); top: -200px; right: -100px; }
+  .blob2 { width: 500px; height: 500px; background: var(--cyan); bottom: 0; left: -150px; }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 7rem; gap: 3rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 4%; }
+    .hero-name { font-size: 2.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skill-bar-fill { animation: none; transform: scaleX(1); }
+    .online-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient">
+  <div class="ambient-blob blob1"></div>
+  <div class="ambient-blob blob2"></div>
+</div>
+
+<nav>
+  <div class="nav-logo">sri<span>chetan</span>.dev</div>
+  <ul class="nav-links">
+    <li><a href="#hero">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- <a href="mailto:mandalachetan23@gmail.com" class="hire-btn">HIRE ME</a> -->
+   <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mandalachetan23@gmail.com" target="_blank" class="contact-link hire-btn">
+    &#9993; Hire me
+    </a>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Hey, I'm</div>
+    <h1 class="hero-name">
+      <span class="line1">Sri</span>
+      <span class="line2">Chetan.</span>
+    </h1>
+    <p class="hero-bio">
+      Backend-focused Software Engineer with experience building REST APIs and enterprise applications using Java, Spring Boot, and MySQL. Passionate about scalable backend systems and currently exploring Cloud and modern infrastructure technologies.
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">See My Work &rarr;</a>
+      <a href="#contact" class="btn-secondary">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="card-header">
+      <div class="avatar">SC</div>
+      <div>
+        <div class="card-title">Mandala Sri Chetan</div>
+        <div class="card-sub">Backend Engineer @ Accenture</div>
+      </div>
+      <div class="online-dot"></div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot td-red"></div>
+        <div class="term-dot td-yellow"></div>
+        <div class="term-dot td-green"></div>
+      </div>
+      <div class="term-line"><span class="prompt">~$</span> <span class="cmd">docker ps</span></div>
+      <div class="term-line" style="padding-left:1rem; color: var(--green);">&#10003; spring-api &nbsp;&nbsp;&nbsp;Up 3 days</div>
+      <div class="term-line" style="padding-left:1rem; color: var(--green);">&#10003; postgres-db &nbsp;&nbsp;Up 3 days</div>
+      <div class="term-line"><span class="prompt">~$</span> <span class="cmd">jenkins build</span> <span class="comment"># triggered</span></div>
+      <div class="term-line" style="padding-left:1rem; color: var(--cyan);">&#9658; Pipeline: BUILD SUCCESS</div>
+      <div class="term-line"><span class="prompt">~$</span> <span class="cmd">git push origin main</span></div>
+      <div class="term-line" style="padding-left:1rem; color: var(--violet-light);">&#8593; deploying to prod...</div>
+    </div>
+
+    <div class="skill-list">
+      <div class="skill-row">
+        <div class="skill-name">Java / SpringBoot</div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:88%"></div></div>
+        <div class="skill-pct">88%</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Docker</div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%; animation-delay:0.1s"></div></div>
+        <div class="skill-pct">78%</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Jenkins / CI-CD</div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:72%; animation-delay:0.2s"></div></div>
+        <div class="skill-pct">72%</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-name">Python</div>
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%; animation-delay:0.3s"></div></div>
+        <div class="skill-pct">75%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header">
+    <div class="section-label">// what I work with</div>
+    <h2 class="section-title">Skills &amp; Stack</h2>
+    <p class="section-desc">Backend-first, DevOps-focused. I care about systems that are fast, observable, and automated end-to-end.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">&#9881;&#65039;</div>
+      <div class="skill-card-title">Backend Development</div>
+      <div class="skill-card-desc">Building RESTful APIs and microservices with Spring Boot. Writing clean, testable Java with a focus on performance and reliability.</div>
+      <div class="skill-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Microservices</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">&#128051;</div>
+      <div class="skill-card-title">Containerization</div>
+      <div class="skill-card-desc">Containerizing applications with Docker. Writing Dockerfiles, managing multi-container setups with Compose, and understanding container networking.</div>
+      <div class="skill-tags">
+        <span class="tag">Docker</span>
+        <span class="tag">Docker Compose</span>
+        <span class="tag">Container Networking</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">&#128260;</div>
+      <div class="skill-card-title">CI/CD Pipelines</div>
+      <div class="skill-card-desc">Designing and maintaining automated pipelines in Jenkins — from code commit to deployment, with test gates and rollback strategies built in.</div>
+      <div class="skill-tags">
+        <span class="tag">Jenkins</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">&#128451;&#65039;</div>
+      <div class="skill-card-title">Databases</div>
+      <div class="skill-card-desc">Designing schemas, writing optimized queries, and managing data with MySQL. Comfortable with JPA/Hibernate for ORM in Spring applications.</div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">JPA / Hibernate</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">&#128013;</div>
+      <div class="skill-card-title">Python &amp; Scripting</div>
+      <div class="skill-card-desc">Writing automation scripts, data processing pipelines, and utility tools. Handy for DevOps glue code and quick tooling between services.</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Scripting</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">&#128295;</div>
+      <div class="skill-card-title">Dev Tooling</div>
+      <div class="skill-card-desc">Version control with Git, Linux command line fluency, Maven build management, and Postman for API testing and documentation.</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Maven</span>
+        <span class="tag">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-header">
+    <div class="section-label">// where I've been</div>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-desc">Professional work that shipped to production and served real users.</p>
+  </div>
+
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Software Engineer</div>
+          <div class="exp-company">Accenture</div>
+        </div>
+        <div class="exp-period">2024 &ndash; Present</div>
+      </div>
+      <ul class="exp-desc">
+        <li>Developed and maintained backend services using Java and Spring Boot for enterprise clients.</li>
+        <li>Contributed to CI/CD pipeline setup and automation using Jenkins, reducing manual deployment steps.</li>
+        <li>Containerized services with Docker, improving environment consistency across development and staging.</li>
+        <li>Collaborated with cross-functional teams to deliver features end-to-end, from API design to deployment.</li>
+        <li>Wrote unit and integration tests, maintaining high coverage across critical service layers.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-header">
+    <div class="section-label">// things I've built</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-desc">Real projects I've built and technologies I'm actively mastering.</p>
+  </div>
+
+  
+<div class="projects-grid">
+
+<div class="project-card">
+<div class="proj-header">
+<div class="proj-icon">&#128722;</div>
+<div class="proj-links">
+<a href="https://github.com/srichetan23" target="_blank" class="proj-link">GitHub &#8599;</a>
+</div>
+</div>
+<div class="proj-title">E-Commerce Platform</div>
+<div class="proj-desc">Full-stack e-commerce application with product catalog management, cart functionality, authentication, and order processing using Java, Spring Boot and MySQL.</div>
+<div class="proj-tags">
+<span class="tag">Java</span>
+<span class="tag">Spring Boot</span>
+<span class="tag">MySQL</span>
+<span class="tag">HTML/CSS</span>
+</div>
+</div>
+
+<div class="project-card">
+<div class="proj-header">
+<div class="proj-icon">&#128197;</div>
+<div class="proj-links">
+<a href="https://github.com/srichetan23" target="_blank" class="proj-link">GitHub &#8599;</a>
+</div>
+</div>
+<div class="proj-title">Event Management System</div>
+<div class="proj-desc">Web-based event registration platform with user login, registration, event enrollment, admin dashboard, and database-driven event management.</div>
+<div class="proj-tags">
+<span class="tag">Spring Boot</span>
+<span class="tag">JPA</span>
+<span class="tag">Hibernate</span>
+<span class="tag">MySQL</span>
+</div>
+</div>
+
+<div class="project-card">
+<div class="proj-header">
+<div class="proj-icon">&#9881;</div>
+<div class="proj-links">
+<span class="proj-link">In Progress</span>
+</div>
+</div>
+<div class="proj-title">DevOps Learning Lab</div>
+<div class="proj-desc">Hands-on environment where I practice Docker, Jenkins, Linux, Git workflows, CI/CD concepts, deployment automation and cloud fundamentals while transitioning into DevOps engineering.</div>
+<div class="proj-tags">
+<span class="tag">Docker</span>
+<span class="tag">Jenkins</span>
+<span class="tag">Linux</span>
+<span class="tag">CI/CD</span>
+</div>
+</div>
+
+<div class="project-card">
+<div class="proj-header">
+<div class="proj-icon">&#9729;</div>
+<div class="proj-links">
+<span class="proj-link">Planned</span>
+</div>
+</div>
+<div class="proj-title">AI Infrastructure Monitoring Platform</div>
+<div class="proj-desc">Planned cloud-native observability platform for monitoring AI workloads using Kubernetes, Prometheus, Grafana and Python-based services.</div>
+<div class="proj-tags">
+<span class="tag">Kubernetes</span>
+<span class="tag">Prometheus</span>
+<span class="tag">Grafana</span>
+<span class="tag">Python</span>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">// let's connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="contact-desc">
+      Whether you're hiring, collaborating, or just want to talk Backend , DevOps and AI &mdash; my inbox is open.
+    </p>
+    <div class="contact-links">
+      <!-- <a href="mailto:mandalachetan23@gmail.com" class="contact-link">
+        &#9993; mandalachetan23@gmail.com
+      </a> -->
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mandalachetan23@gmail.com" target="_blank" class="contact-link">
+    &#9993; mandalachetan23@gmail.com
+    </a>
+      <a href="https://www.linkedin.com/in/sri-chetan-b55820221/" target="_blank" class="contact-link">
+        &nbsp;LinkedIn
+      </a>
+      <a href="https://github.com/srichetan23" target="_blank" class="contact-link">
+        &#128279; GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Mandala Sri Chetan</p>
+  <p>Built with intention. No templates harmed.</p>
+</footer>
+
+</body>
+</html>
